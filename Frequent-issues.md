@@ -1,5 +1,13 @@
 Some solutions to common problems.
 
+### Bochs doesn't work
+
+* **instead of stopping at 7C00 (or running the OS), Bochs resets immediately to an FFFFFFFx address**: this is usually a problem with the BIOS image. Bochs comes with several BIOS images in /usr/share/bochs, you can try a different one. Note that some BIOS images have a different size, you can calculate the address as `0x100000000 - file_size_in_hex`.
+
+* **OS boots, but I don't see an image**: this can be a problem with the GUI frontend or the VGABIOS image. There are several GUI frontends for bochs, such as `x`, `wx` or `sdl2` (in Ubuntu, there are separate packages for each, e.g. `bochs-x`, `bochs-wx`). If you are still having trouble, there are several VGA bios images available in `/usr/share/vgabios/` that you can try. Alternatively, you can try downloading a newer version of the images from the Bochs website (or repo).
+
+* **error related to gui_frontend**: your version of bochs doesn't have the GUI frontend support built. Try to find another version that has it, or try to compile Bochs yourself.
+
 ### ../.toolchains: No such file or directory
 ```
 ./scripts/setup_toolchain.sh: line 34: pushd: ../.toolchains: No such file or directory
